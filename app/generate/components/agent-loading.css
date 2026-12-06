@@ -1,0 +1,222 @@
+/* Overlay agents — transform/opacity only pour 60fps */
+.agent-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--c-bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  opacity: 1;
+  transition: opacity 0.5s ease;
+  pointer-events: auto;
+}
+
+.agent-overlay.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.agent-overlay.hidden {
+  display: none;
+}
+
+.agent-panel {
+  width: min(420px, 92vw);
+  padding: 2rem 1.5rem;
+  border-radius: 1.5rem;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+  box-shadow: 0 24px 48px color-mix(in srgb, var(--c-text) 12%, transparent);
+  text-align: center;
+}
+
+.agent-step-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-primary);
+  margin-bottom: 0.25rem;
+}
+
+.agent-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--c-text);
+  margin-bottom: 0.25rem;
+}
+
+.agent-sub {
+  font-size: 0.8125rem;
+  color: var(--c-text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.agent-model {
+  font-size: 0.75rem;
+  color: var(--c-text-soft);
+  margin-top: 1rem;
+}
+
+.agent-robot-wrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 0.5rem;
+}
+
+.agent-step {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+}
+
+.agent-step.active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.agent-step.hidden {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+/* Extracteur — yeux qui scannent */
+@keyframes agent-scan-eyes {
+  0%, 100% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+}
+
+.agent-extract .agent-eye-group {
+  animation: agent-scan-eyes 1.2s ease-in-out infinite;
+}
+
+@keyframes agent-doc-pulse {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+.agent-extract .agent-doc-icon {
+  animation: agent-doc-pulse 1.6s ease-in-out infinite;
+}
+
+/* Concepteur — ampoule qui pulse */
+@keyframes agent-bulb-glow {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+.agent-concepteur .agent-bulb {
+  animation: agent-bulb-glow 1.4s ease-in-out infinite;
+}
+
+/* Designer — crayon qui dessine */
+@keyframes agent-pencil-draw {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50% { transform: rotate(6deg) translateY(-3px); }
+}
+
+.agent-designer .agent-pencil {
+  transform-origin: 70% 80%;
+  animation: agent-pencil-draw 0.9s ease-in-out infinite;
+}
+
+/* Celebration — danse */
+@keyframes agent-dance {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  25% { transform: rotate(4deg) translateY(-6px); }
+  50% { transform: rotate(-3deg) translateY(-2px); }
+  75% { transform: rotate(5deg) translateY(-8px); }
+}
+
+.agent-celebration .agent-robot-body {
+  animation: agent-dance 0.55s ease-in-out infinite;
+}
+
+/* Confetti léger */
+.agent-confetti {
+  position: absolute;
+  inset: -20px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.agent-confetti span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  opacity: 0;
+}
+
+.agent-celebration.active .agent-confetti span {
+  animation: agent-confetti-fall 1.8s ease-out forwards;
+}
+
+@keyframes agent-confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(90px) rotate(360deg);
+  }
+}
+
+.agent-confetti span:nth-child(1) {
+  left: 15%;
+  top: 10%;
+  background: var(--c-primary);
+  animation-delay: 0s;
+}
+.agent-confetti span:nth-child(2) {
+  left: 75%;
+  top: 5%;
+  background: var(--c-accent);
+  animation-delay: 0.15s;
+}
+.agent-confetti span:nth-child(3) {
+  left: 45%;
+  top: 0%;
+  background: #f59e0b;
+  animation-delay: 0.08s;
+}
+.agent-confetti span:nth-child(4) {
+  left: 85%;
+  top: 25%;
+  background: #10b981;
+  animation-delay: 0.22s;
+}
+.agent-confetti span:nth-child(5) {
+  left: 8%;
+  top: 30%;
+  background: #ec4899;
+  animation-delay: 0.12s;
+}
+.agent-confetti span:nth-child(6) {
+  left: 55%;
+  top: 8%;
+  background: var(--c-primary-hover);
+  animation-delay: 0.18s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-extract .agent-eye-group,
+  .agent-extract .agent-doc-icon,
+  .agent-concepteur .agent-bulb,
+  .agent-designer .agent-pencil,
+  .agent-celebration .agent-robot-body,
+  .agent-celebration.active .agent-confetti span {
+    animation: none !important;
+  }
+}
